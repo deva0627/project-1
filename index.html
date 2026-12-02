@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VETRI TRENDY STUDIO | Capture • Print • Grow</title>
+<meta name="description" content="VETRI TRENDY STUDIO: photo studio, printing services, and e-Seva work in Mannivakkam.">
+<link rel="icon" type="image/jpeg" href="logo.jpeg">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink-black: #0D0D0D;
+    --ink-charcoal: #141210;
+    --ink-surface: #1E1B18;
+    --ink-border: rgba(251, 146, 60, 0.24);
+    --paper-white: #FFF5EB;
+    --paper-off: #FFEDD5;
+    --text-dark: #161616;
+    --text-muted-dark: #525252;
+    --text-light: #F5F5F5;
+    --text-muted-light: #A3A3A3;
+    --accent-crimson: #EA580C;
+    --accent-wa: #16A34A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--text-dark);
+    background-color: var(--ink-charcoal);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  /* Editorial Pill Buttons (Figma Tattoo Studio Style) */
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.72rem 1.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-pill:hover { transform: translateY(-2px); }
+
+  .btn-dark {
+    background-color: var(--ink-black);
+    color: #FFF5EB;
+    border: 1px solid var(--ink-black);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  }
+  .btn-dark:hover {
+    background-color: #26221E;
+    border-color: #26221E;
+  }
+
+  .btn-light {
+    background-color: #FDBA74;
+    color: #0D0D0D;
+    border: 1px solid #FDBA74;
+    box-shadow: 0 6px 20px rgba(251, 146, 60, 0.28);
+  }
+  .btn-light:hover {
+    background-color: #FB923C;
+    border-color: #FB923C;
+  }
+
+  .btn-outline-dark {
+    background-color: transparent;
+    color: var(--ink-black);
+    border: 1px solid var(--ink-black);
+  }
+  .btn-outline-dark:hover {
+    background-color: var(--ink-black);
+    color: #FFF5EB;
+  }
+
+  .btn-outline-light {
+    background-color: transparent;
+    color: #FFEDD5;
+    border: 1px solid rgba(253, 186, 116, 0.45);
+  }
+  .btn-outline-light:hover {
+    background-color: #FDBA74;
+    color: #0D0D0D;
+    border-color: #FDBA74;
+  }
+
+  .btn-wa-pill {
+    background-color: #16A34A;
+    color: #FFFFFF;
+    border: 1px solid #16A34A;
+    box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
+  }
+  .btn-wa-pill:hover {
+    background-color: #15803D;
+    border-color: #15803D;
+  }
+
+  /* Hero Visual Frame (Uncropped landscape/logo-friendly card) */
+  .hero-showcase-frame {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 0.75rem;
+    border-radius: 1rem;
+    background: #0D0D0D;
+    border: 1px solid rgba(251, 146, 60, 0.45);
+    box-shadow: 0 22px 48px rgba(13, 13, 13, 0.18);
+  }
+  .hero-showcase-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 320px;
+    object-fit: contain;
+    border-radius: 0.65rem;
+    background: #FFFFFF;
+  }
+  .hero-showcase-frame .img-fallback {
+    width: 100%;
+    height: 260px;
+    border-radius: 0.65rem;
+  }
+
+  /* Circular Framed Showcase Badges */
+  .circle-badge {
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 2px solid rgba(253, 186, 116, 0.42);
+    background: #1E1B18;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Editorial Dark & Light Cards */
+  .dark-card {
+    background-color: var(--ink-surface);
+    border: 1px solid var(--ink-border);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .dark-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(251, 146, 60, 0.65);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+  }
+
+  .light-card {
+    background-color: #FFF9F2;
+    border: 1px solid #FED7AA;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .light-card:hover {
+    transform: translateY(-3px);
+    border-color: #141414;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Form Inputs (Matching Figma Contact Frame: crisp white inputs on dark card) */
+  .input-editorial {
+    width: 100%;
+    background-color: #FFF9F2;
+    color: #0D0D0D;
+    border: 1px solid #FDBA74;
+    border-radius: 0.375rem;
+    padding: 0.72rem 0.9rem;
+    font-size: 0.875rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .input-editorial::placeholder { color: #737373; }
+  .input-editorial:focus {
+    outline: none;
+    border-color: #141414;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
+  }
+
+  /* Subtle atmospheric vignette for dark headers */
+  .dark-hero-band {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(251, 146, 60, 0.18) 0%, transparent 62%),
+      linear-gradient(180deg, #0D0D0D 0%, #141210 100%);
+  }
+
+  /* Fallback image placeholder */
+  .img-fallback {
+    background: linear-gradient(135deg, #1E1B18 0%, #0D0D0D 65%, #3B2313 100%);
+    color: #FED7AA !important;
+    border: 1px solid rgba(251, 146, 60, 0.25);
+  }
+  .img-fallback-light {
+    background: linear-gradient(135deg, #FFEDD5 0%, #FED7AA 100%);
+    color: #161616 !important;
+    border: 1px solid #D4D4D4;
+  }
+
+  .nav-link {
+    color: #FED7AA;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+  .nav-link:hover, .nav-link.active {
+    color: #FB923C;
+  }
+  .nav-link.active {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  /* Dark editorial hero display text */
+  .watermark-textured {
+    color: #141210;
+    background-image:
+      repeating-linear-gradient(
+        -45deg,
+        #0D0D0D 0px,
+        #0D0D0D 3px,
+        #2B2118 3px,
+        #2B2118 6px
+      );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .fade { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ CONFIG: edit business details and prices here ============ -->
+<script>
+const CONFIG = {
+  whatsappNumber: "918939800805",          // WhatsApp in international format, no +
+  phoneDisplay: "+91 89398 00805",
+  email: "vetritrendystudio@gmail.com",     // enquiries go here
+  secondaryEmail: "vetrieseva@gmail.com",
+  address: "1st Main Road, Shanmuga Nagar, Mannivakkam, Tamil Nadu, India",
+  instagram: "https://instagram.com/vetri_trendy_studio",
+  instagramHandle: "@vetri_trendy_studio",
+  logoSrc: "logo.jpeg",                    // logo file name (same folder as this HTML)
+  heroImg: "vetri .jpeg",
+  photoCardImg: "frame.png",
+  esevaCardImg: "buss.jpg",
+  testimonials: [
+    { text: "I recently bought a photo frame from Vetri Trendy Studio, and I'm very happy with the quality. The frame is well-made, looks elegant, and was reasonably priced. The service was friendly and the product was delivered as promised. I would definitely recommend Vetri Trendy Studio to anyone looking for good-quality photo frames.", name: "Pradeep Kumar" },
+    { text: "I had a great experience at Vetri Trendy Studio! The staff were friendly, professional, and made me feel comfortable throughout my visit. They paid close attention to every detail and delivered exactly the look I wanted.", name: "Rahul" },
+    { text: "Excellent service and very professional. Vetri E Seva provides quick, reliable, and hassle-free assistance for all government and online services. The staff are polite, knowledgeable, and guide customers through every step with patience. Transparent pricing and timely service make this the best e-seva center. Highly recommended!", name: "Gokul" }
+  ],
+  services: [
+    { cat: "Photo Frames", name: "4 × 6 Inches", price: 350, desc: "Compact prints for frames and albums.", img: "4x6.jpg" },
+    { cat: "Photo Frames", name: "5 × 7 Inches", price: 450, desc: "Popular size for family photos.", img: "5x7.webp" },
+    { cat: "Photo Frames", name: "8 × 10 Inches", price: 650, desc: "Classic frame size for display.", img: "8x10.jpg" },
+    { cat: "Photo Frames", name: "10 × 12 Inches", price: 850, desc: "Mid-size statement prints.", img: "10x12.jpg" },
+    { cat: "Photo Frames", name: "12 × 18 Inches", price: 1300, desc: "Large prints for walls.", img: "12x18.jpg" },
+    { cat: "Photo Frames", name: "16 × 20 Inches", price: 1900, desc: "Our largest frame print.", img: "16x20.jpg" },
+    { cat: "Colour Printing", name: "A4 Colour Print", price: 20, desc: "Documents and graphics in colour.", img: "a4 cl.jpg" },
+    { cat: "Colour Printing", name: "A3 Colour Print", price: 60, desc: "Larger colour layouts and posters.", img: "a4 cl.jpg" },
+    { cat: "Colour Printing", name: "A4 Photo Print", price: 150, desc: "High-quality photo paper prints.", img: "a4 cl.jpg" },
+    { cat: "Colour Printing", name: "Glossy Photo Print", price: 200, desc: "Glossy finish for vivid photos.", img: "a4 cl.jpg" },
+    { cat: "Black & White", name: "A4 Single Side", price: 5, desc: "Everyday black and white printing.", img: "a4bw.png" },
+    { cat: "Black & White", name: "A4 Double Side", price: 6, desc: "Double-sided black and white.", img: "a4bw.png" },
+    { cat: "Black & White", name: "A3 Single Side", price: 25, desc: "Large-format black and white.", img: "a4bw.png" },
+    { cat: "Black & White", name: "A3 Double Side", price: 50, desc: "Double-sided A3 black and white.", img: "a4bw.png" },
+    { cat: "Passport Photos", name: "8 Copies", price: 130, desc: "Passport-size photo set.", img: "pass.jpeg" },
+    { cat: "Passport Photos", name: "16 Copies", price: 240, desc: "Larger passport-size photo set.", img: "pass.jpeg" }
+  ]
+};
+</script>
+
+<!-- ============ NAVBAR (Dark Charcoal Bar matching Figma) ============ -->
+<header class="sticky top-0 z-50 bg-[#0D0D0D]/95 backdrop-blur-md border-b border-orange-400/20">
+  <nav class="max-w-6xl mx-auto px-5 py-3.5 flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-3" aria-label="VETRI TRENDY STUDIO home">
+      <img id="logo" alt="VETRI TRENDY STUDIO logo" class="h-9 w-auto rounded object-cover" onerror="this.style.display='none';document.getElementById('logo-text').style.display='inline-flex'">
+      <span id="logo-text" class="font-editorial text-xl font-bold tracking-widest uppercase text-white items-center gap-1.5" style="display:none">
+        VETRI <span class="text-orange-300 font-normal">TRENDY STUDIO</span>
+      </span>
+    </a>
+    <div class="hidden md:flex items-center gap-6">
+      <a class="nav-link" href="#home">Home</a>
+      <a class="nav-link" href="#services">Services</a>
+      <a class="nav-link" href="#consultancy">e-Seva</a>
+      <a class="nav-link" href="#pricing">Pricing</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#reviews">Reviews</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="btn-pill btn-light !py-1.5 !px-4 !text-[11px]" target="_blank" rel="noopener" href="https://wa.me/918939800805" data-wa="Hello VETRI TRENDY STUDIO, I am interested in your services. Please share more details.">WhatsApp</a>
+    </div>
+    <button id="menu-toggle" type="button" class="md:hidden text-2xl p-1 text-white" aria-label="Menu">☰</button>
+  </nav>
+  <div id="mobile-menu" class="hidden md:hidden px-5 pb-4 flex flex-col gap-3 border-t border-white/10 pt-3 bg-[#0D0D0D]">
+    <a class="nav-link" href="#home">Home</a>
+    <a class="nav-link" href="#services">Services</a>
+    <a class="nav-link" href="#consultancy">e-Seva Work</a>
+    <a class="nav-link" href="#pricing">Pricing</a>
+    <a class="nav-link" href="#about">About Us</a>
+    <a class="nav-link" href="#reviews">Reviews</a>
+    <a class="nav-link" href="#contact">Contact Us</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HOME (Alternating Light / Dark / Light Editorial Bands) ============ -->
+<section data-page="home" class="fade">
+
+  <!-- Band 1: Light Hero with Diamond Frame + Oversized Editorial Title -->
+  <div class="bg-[#FFF5EB] text-neutral-950 py-10 md:py-16 px-5 border-b border-orange-200">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-5">
+        <div class="hero-showcase-frame">
+          <img id="hero-img" alt="Vetri Trendy Studio Studio">
+        </div>
+      </div>
+      <div class="md:col-span-7 relative">
+        <p class="font-editorial watermark-textured text-4xl sm:text-5xl md:text-6xl font-bold tracking-widest select-none leading-tight mb-2 -mt-2 pointer-events-none uppercase">
+          VETRI TRENDY STUDIO
+        </p>
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#EA580C] mb-3 mt-1 relative z-10">
+          Capture • Print • Grow
+        </p>
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight text-neutral-950 mb-4 relative z-10">
+          Small Studio? Big Dreams? Let's Make Them Happen!
+        </h1>
+        <p class="text-base font-medium text-neutral-700 mb-2">
+          Fast, Reliable e-Sevai &amp; Digital Services
+        </p>
+        <p class="text-neutral-600 text-sm md:text-base leading-relaxed mb-8 max-w-xl">
+          Certificates • PAN &amp; Aadhaar • Passport • Printing &amp; Scanning. Quick processing with 100% accuracy in Mannivakkam. Walk in today!
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#services" class="btn-pill btn-dark">Explore Services</a>
+          <a href="#contact" class="btn-pill btn-outline-dark">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Band 2: Dark Showcase Section ("VARIOUS STYLES" -> Photo, Printing & e-Seva) -->
+  <div class="dark-hero-band text-white py-20 px-5 border-b border-white/10">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-6">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-neutral-400 mb-3">Our Craft &amp; Services</p>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-wide uppercase mb-4 text-white">
+          Photo Frames, Printing &amp; e-Seva
+        </h2>
+        <p class="text-neutral-300 text-sm md:text-base leading-relaxed mb-8 max-w-md">
+          From crisp 4×6 to wall-sized 16×20 framed prints, A4/A3 colour &amp; B&amp;W printing, and passport photos—to fast, error-free government e-Sevai applications under one roof.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#services" class="btn-pill btn-light">View Services</a>
+          <a href="#pricing" class="btn-pill btn-outline-light">See Pricing</a>
+        </div>
+      </div>
+      <div class="md:col-span-6 grid grid-cols-2 gap-6 items-center">
+        <a href="#services" class="group block text-center">
+          <div class="circle-badge w-40 h-40 md:w-48 md:h-48 mx-auto mb-4 transition-transform duration-300 group-hover:scale-105">
+            <img id="photo-card-img" alt="Photo frame prints" class="w-full h-full object-cover">
+          </div>
+          <h3 class="text-xl font-semibold text-white group-hover:text-neutral-300 transition-colors">A. Photo &amp; Printing</h3>
+          <p class="text-xs text-neutral-400 mt-1 max-w-[220px] mx-auto">Frames, colour &amp; B&amp;W prints, passport sets.</p>
+        </a>
+        <a href="#consultancy" class="group block text-center mt-8 md:mt-12">
+          <div class="circle-badge w-40 h-40 md:w-48 md:h-48 mx-auto mb-4 transition-transform duration-300 group-hover:scale-105">
+            <img id="eseva-card-img" alt="e-Seva services" class="w-full h-full object-cover">
+          </div>
+          <h3 class="text-xl font-semibold text-white group-hover:text-neutral-300 transition-colors">B. e-Seva Work</h3>
+          <p class="text-xs text-neutral-400 mt-1 max-w-[220px] mx-auto">PAN, Aadhaar, Community Certificate &amp; Passport.</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Band 3: Light Editorial Feature Band ("Tattoo culture" -> Studio Culture & e-Seva Precision) -->
+  <div class="bg-[#FFEDD5] text-neutral-950 py-20 px-5">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-6">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-[#EA580C] font-semibold mb-2">Zero Errors • Skip Long Queues</p>
+        <h2 class="text-4xl md:text-5xl font-bold text-neutral-950 mb-4">The Studio Culture</h2>
+        <p class="text-neutral-600 leading-relaxed mb-6 max-w-lg">
+          We help busy families, students, and senior citizens save time with transparent pricing, careful document handling, and instant WhatsApp support.
+        </p>
+        <div class="grid grid-cols-2 gap-4 mb-8 max-w-md">
+          <div class="border-l-2 border-neutral-900 pl-3">
+            <p class="font-editorial text-2xl font-bold text-neutral-950">100%</p>
+            <p class="text-xs text-neutral-600 uppercase tracking-wider">Application Accuracy</p>
+          </div>
+          <div class="border-l-2 border-[#EA580C] pl-3">
+            <p class="font-editorial text-2xl font-bold text-neutral-950">One Roof</p>
+            <p class="text-xs text-neutral-600 uppercase tracking-wider">Studio + Print + e-Seva</p>
+          </div>
+        </div>
+        <a href="#consultancy" class="btn-pill btn-dark">Explore e-Seva Services</a>
+      </div>
+      <div class="md:col-span-6 grid grid-cols-2 gap-4">
+        <div class="light-card p-6 rounded-lg">
+          <p class="text-[11px] uppercase tracking-widest text-neutral-500 mb-1">01 / Identity</p>
+          <h3 class="text-xl font-bold text-neutral-900 mb-2">PAN &amp; Aadhaar</h3>
+          <p class="text-xs text-neutral-600 leading-relaxed">New PAN applications and Aadhaar address updates with Gas Bill verification.</p>
+        </div>
+        <div class="light-card p-6 rounded-lg">
+          <p class="text-[11px] uppercase tracking-widest text-neutral-500 mb-1">02 / Certificates</p>
+          <h3 class="text-xl font-bold text-neutral-900 mb-2">Community &amp; Patta</h3>
+          <p class="text-xs text-neutral-600 leading-relaxed">Community certificates, patta work, voter ID, and online filings.</p>
+        </div>
+        <div class="light-card p-6 rounded-lg">
+          <p class="text-[11px] uppercase tracking-widest text-neutral-500 mb-1">03 / Travel</p>
+          <h3 class="text-xl font-bold text-neutral-900 mb-2">Passport Services</h3>
+          <p class="text-xs text-neutral-600 leading-relaxed">Hassle-free new passport applications, renewals, and photo sets.</p>
+        </div>
+        <div class="light-card p-6 rounded-lg">
+          <p class="text-[11px] uppercase tracking-widest text-neutral-500 mb-1">04 / Studio</p>
+          <h3 class="text-xl font-bold text-neutral-900 mb-2">Frames &amp; Prints</h3>
+          <p class="text-xs text-neutral-600 leading-relaxed">Custom photo frames from 4×6 to 16×20, glossy prints, and A3/A4 copies.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ SERVICES (Dark Atmospheric Gallery matching Figma "Designs" Frame) ============ -->
+<section data-page="services" class="hidden fade">
+  <div class="dark-hero-band py-16 px-5 border-b border-white/10 text-center">
+    <div class="max-w-4xl mx-auto">
+      <p class="text-[11px] uppercase tracking-[0.28em] text-neutral-400 mb-3">Photo Studio &amp; Printing</p>
+      <h1 class="text-5xl md:text-6xl font-bold text-white mb-4">Our Services</h1>
+      <p class="text-neutral-300 text-sm md:text-base max-w-xl mx-auto mb-8">
+        Browse our photo frame sizes, colour &amp; black-and-white printing, and passport photo packages. Tap any service to enquire on WhatsApp.
+      </p>
+      <div id="services-filters" class="flex flex-wrap justify-center gap-2"></div>
+    </div>
+  </div>
+  <div class="bg-[#141210] py-14 px-5">
+    <div id="services-grid" class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- ============ CONSULTANCY / E-SEVA ============ -->
+<section data-page="consultancy" class="hidden fade">
+  <div class="bg-[#FFF5EB] text-neutral-950 py-16 px-5 border-b border-orange-200">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-[11px] uppercase tracking-[0.25em] text-[#EA580C] font-semibold mb-2">Vetri e-Seva Center</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-neutral-950 mb-4 max-w-3xl">
+        Fast Applications. Zero Errors. Complete Peace of Mind.
+      </h1>
+      <p class="text-neutral-600 mb-12 max-w-2xl">
+        We help busy families, students, and senior citizens save time and skip long queues with reliable, hassle-free e-Sevai and online application services.
+      </p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="light-card p-6 rounded-lg">
+          <p class="text-[11px] uppercase tracking-widest text-neutral-400 mb-2">Service 01</p>
+          <h3 class="font-bold text-2xl mb-2 text-neutral-950">PAN Card</h3>
+          <p class="text-neutral-600 text-sm leading-relaxed">Apply for a new PAN card or update your details in minutes—just bring your Aadhaar card and 2 passport photos.</p>
+        </div>
+        <div class="light-card p-6 rounded-lg">
+          <p class="text-[11px] uppercase tracking-widest text-neutral-400 mb-2">Service 02</p>
+          <h3 class="font-bold text-2xl mb-2 text-neutral-950">Aadhaar Address</h3>
+          <p class="text-neutral-600 text-sm leading-relaxed">Update your Aadhaar address using a Gas Bill. Bring your Aadhaar card (with linked mobile number) and latest Gas Bill (under 3 months old).</p>
+        </div>
+        <div class="light-card p-6 rounded-lg">
+          <p class="text-[11px] uppercase tracking-widest text-neutral-400 mb-2">Service 03</p>
+          <h3 class="font-bold text-2xl mb-2 text-neutral-950">Community Certificate</h3>
+          <p class="text-neutral-600 text-sm leading-relaxed">Apply easily—bring your Aadhaar Card, Ration Card, 1 Photo, and a parent's or sibling's Community Certificate (or School TC).</p>
+        </div>
+        <div class="light-card p-6 rounded-lg">
+          <p class="text-[11px] uppercase tracking-widest text-neutral-400 mb-2">Service 04</p>
+          <h3 class="font-bold text-2xl mb-2 text-neutral-950">Passport</h3>
+          <p class="text-neutral-600 text-sm leading-relaxed">Apply for a new Passport or renewal hassle-free—bring your Aadhaar Card, PAN Card, and Birth Certificate (or 10th Marksheet).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-[#141210] text-white py-16 px-5">
+    <div class="max-w-2xl mx-auto dark-card p-8 md:p-10 rounded-xl">
+      <p class="text-[11px] uppercase tracking-[0.25em] text-neutral-400 mb-2">Get Started</p>
+      <h2 class="text-3xl font-bold text-white mb-6">Request a Consultation</h2>
+      <form id="consult-form" class="grid gap-4">
+        <input class="input-editorial" name="name" placeholder="Full name" required>
+        <input class="input-editorial" name="phone" placeholder="Phone number" required>
+        <input class="input-editorial" name="business" placeholder="Business or service needed">
+        <select class="input-editorial" name="type">
+          <option>e-Seva / Certificates</option>
+          <option>Photo studio</option>
+          <option>Printing shop</option>
+          <option>New business</option>
+        </select>
+        <textarea class="input-editorial" name="message" rows="4" placeholder="Tell us about your requirement"></textarea>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button class="btn-pill btn-light" type="submit">Get My Free Consultation</button>
+          <button id="consult-wa-btn" class="btn-pill btn-wa-pill" type="button">Send on WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section data-page="pricing" class="hidden fade">
+  <div class="dark-hero-band py-16 px-5 border-b border-white/10">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-[11px] uppercase tracking-[0.28em] text-neutral-400 mb-2">Clear &amp; Honest Rates</p>
+      <h1 class="text-5xl font-bold text-white mb-6">Transparent Pricing</h1>
+      <div id="pricing-filters" class="flex flex-wrap gap-2"></div>
+    </div>
+  </div>
+  <div class="bg-[#141210] py-14 px-5">
+    <div id="pricing-tables" class="max-w-6xl mx-auto grid md:grid-cols-2 gap-6"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT (Split Light Section matching Figma "About" Frame) ============ -->
+<section data-page="about" class="hidden fade">
+  <div class="bg-[#FFF5EB] text-neutral-950 py-16 md:py-20 px-5 border-b border-orange-200">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-[#EA580C] font-semibold mb-2">Mannivakkam, Tamil Nadu</p>
+        <h1 class="text-5xl font-bold text-neutral-950 mb-5">About Vetri Trendy Studio</h1>
+        <p class="text-neutral-600 text-base leading-relaxed mb-8 max-w-xl">
+          VETRI TRENDY STUDIO combines professional photo studio and printing services with fast, accurate e-Seva assistance—delivering quality work on time and treating every customer's photos and documents with care.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-6 mb-8">
+          <div class="border-l-2 border-neutral-900 pl-4">
+            <h3 class="text-xl font-bold text-neutral-950 mb-1">Our Mission</h3>
+            <p class="text-sm text-neutral-600">Deliver reliable photo, printing, and e-Seva services with care and precision.</p>
+          </div>
+          <div class="border-l-2 border-[#EA580C] pl-4">
+            <h3 class="text-xl font-bold text-neutral-950 mb-1">Our Vision</h3>
+            <p class="text-sm text-neutral-600">To be Mannivakkam's most trusted photo studio, printing hub, and e-Seva center.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="#contact" class="btn-pill btn-dark">Contact Us</a>
+          <a href="#services" class="btn-pill btn-outline-dark">View Services</a>
+        </div>
+      </div>
+      <div class="md:col-span-5">
+        <div class="bg-[#0D0D0D] p-4 rounded-lg shadow-2xl border border-orange-400/25">
+          <img id="about-img" alt="VETRI TRENDY STUDIO Studio" class="w-full h-80 object-cover rounded">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-[#141210] text-white py-16 px-5">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-white mb-6">Why Choose Us?</h2>
+      <div class="grid md:grid-cols-3 gap-5 mb-10">
+        <div class="dark-card p-6 rounded-lg">
+          <p class="text-xs uppercase tracking-widest text-neutral-400 mb-2">01</p>
+          <p class="text-neutral-200 font-medium">Both printing and e-Seva work under one roof</p>
+        </div>
+        <div class="dark-card p-6 rounded-lg">
+          <p class="text-xs uppercase tracking-widest text-neutral-400 mb-2">02</p>
+          <p class="text-neutral-200 font-medium">Clear, transparent pricing</p>
+        </div>
+        <div class="dark-card p-6 rounded-lg">
+          <p class="text-xs uppercase tracking-widest text-neutral-400 mb-2">03</p>
+          <p class="text-neutral-200 font-medium">Easy enquiries on WhatsApp and email</p>
+        </div>
+      </div>
+      <div class="dark-card p-8 rounded-lg">
+        <h2 class="text-2xl font-bold text-white mb-2">Our Commitment to Customers</h2>
+        <p class="text-neutral-300 max-w-3xl text-sm md:text-base leading-relaxed">
+          We aim to deliver quality work on time, communicate clearly, and treat every customer's photos and documents with care.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section data-page="reviews" class="hidden fade">
+  <div class="bg-[#FFF5EB] text-neutral-950 py-16 px-5 border-b border-orange-200">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-[11px] uppercase tracking-[0.25em] text-[#EA580C] font-semibold mb-2">Testimonials</p>
+      <h1 class="text-5xl font-bold text-neutral-950 mb-3">What Our Customers Say</h1>
+      <p class="text-neutral-600 mb-10">Verified customer experiences from Vetri Trendy Studio &amp; Vetri E Seva.</p>
+      <div id="reviews-grid" class="grid md:grid-cols-3 gap-6 mb-14"></div>
+
+      <div class="bg-[#141210] text-white p-8 md:p-10 rounded-xl border border-orange-400/25 max-w-2xl">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-orange-300 mb-2">Share Your Experience</p>
+        <h2 class="text-3xl font-bold text-white mb-5">Leave a Review</h2>
+        <form id="review-form" class="grid gap-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input class="input-editorial" name="name" placeholder="Your name" required>
+            <select class="input-editorial" name="rating" aria-label="Rating">
+              <option value="5">★★★★★ (5/5)</option>
+              <option value="4">★★★★☆ (4/5)</option>
+              <option value="3">★★★☆☆ (3/5)</option>
+              <option value="2">★★☆☆☆ (2/5)</option>
+              <option value="1">★☆☆☆☆ (1/5)</option>
+            </select>
+          </div>
+          <select class="input-editorial" name="service" aria-label="Service used">
+            <option>Photo Frames &amp; Printing</option>
+            <option>e-Seva &amp; Certificates</option>
+            <option>Passport Photos</option>
+            <option>Studio Photography</option>
+          </select>
+          <textarea class="input-editorial" name="text" rows="3" placeholder="Write your review..." required></textarea>
+          <div>
+            <button class="btn-pill btn-light" type="submit">Submit Review</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT (Dark Charcoal Two-Column matching Figma "Contact" Frame) ============ -->
+<section data-page="contact" class="hidden fade bg-[#141210] text-white py-16 px-5">
+  <div class="max-w-6xl mx-auto">
+    <div class="mb-10">
+      <p class="text-[11px] uppercase tracking-[0.25em] text-neutral-400 mb-2">Get In Touch</p>
+      <h1 class="text-5xl font-bold text-white">Contact Us</h1>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-8 items-start">
+      <!-- Left: Dark Form Card with White Inputs (matching Figma Contact screen) -->
+      <form id="contact-form" class="md:col-span-6 dark-card p-8 rounded-xl grid gap-4">
+        <input class="input-editorial" name="name" placeholder="Full name" required>
+        <input class="input-editorial" name="phone" placeholder="Phone number" required>
+        <input class="input-editorial" name="whatsapp" placeholder="WhatsApp number">
+        <input class="input-editorial" name="email" type="email" placeholder="Email address">
+        <input class="input-editorial" name="business" placeholder="Business name">
+        <input class="input-editorial" name="location" placeholder="Location">
+        <select class="input-editorial" name="type">
+          <option>Photo &amp; printing services</option>
+          <option>e-Seva work</option>
+          <option>Passport photos</option>
+          <option>Other</option>
+        </select>
+        <textarea class="input-editorial" name="message" rows="4" placeholder="Message"></textarea>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button class="btn-pill btn-light" type="submit">Send by Email</button>
+          <button id="contact-wa-btn" class="btn-pill btn-wa-pill" type="button">Send on WhatsApp</button>
+        </div>
+        <p class="text-xs text-neutral-400">"Send by Email" opens your email app with the message ready to send.</p>
+      </form>
+
+      <!-- Right: Studio Details & Direct Channels -->
+      <div class="md:col-span-6 dark-card p-8 rounded-xl space-y-6">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-neutral-400 mb-1">Visit Studio</p>
+          <p class="text-base text-neutral-100" id="addr"></p>
+        </div>
+        <div class="border-t border-white/10 pt-5 grid sm:grid-cols-2 gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-neutral-400 mb-1">Primary Email</p>
+            <a id="email-text-link" class="text-sm text-white underline underline-offset-4 hover:text-neutral-300" href="mailto:vetritrendystudio@gmail.com">vetritrendystudio@gmail.com</a>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-neutral-400 mb-1">Secondary Email</p>
+            <p class="text-sm text-neutral-200" id="sec-email"></p>
+          </div>
+        </div>
+        <div class="border-t border-white/10 pt-5">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-neutral-400 mb-1">Instagram</p>
+          <a class="text-sm text-white underline underline-offset-4 hover:text-neutral-300" target="_blank" rel="noopener" id="ig" href="https://instagram.com/vetri_trendy_studio"></a>
+        </div>
+        <div class="border-t border-white/10 pt-6 grid gap-3">
+          <a class="btn-pill btn-wa-pill justify-center" target="_blank" rel="noopener" href="https://wa.me/918939800805" data-wa="Hello VETRI TRENDY STUDIO, I would like to know more.">Chat on WhatsApp</a>
+          <a class="btn-pill btn-light justify-center" id="email-btn" href="mailto:vetritrendystudio@gmail.com">Email Studio</a>
+          <a class="btn-pill btn-outline-light justify-center" id="phone-btn" href="tel:+918939800805">Call +91 89398 00805</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER (Dark Editorial Footer matching Figma) ============ -->
+<footer class="bg-[#0A0A0A] text-neutral-300 border-t border-orange-400/20">
+  <div class="max-w-6xl mx-auto px-5 py-12 grid md:grid-cols-3 gap-8 text-sm">
+    <div>
+      <p class="font-editorial text-2xl font-bold tracking-wider text-white mb-1">VETRI TRENDY STUDIO</p>
+      <p class="text-xs uppercase tracking-[0.2em] text-orange-300">Capture • Print • Grow</p>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.2em] text-neutral-400 mb-2">Contact</p>
+      <p class="text-neutral-300 leading-relaxed" id="foot-addr"></p>
+      <p class="text-white font-medium mt-1" id="foot-phone"></p>
+    </div>
+    <div>
+      <p class="text-[11px] uppercase tracking-[0.2em] text-neutral-400 mb-2">Follow</p>
+      <a class="underline underline-offset-4 text-white hover:text-neutral-300" id="foot-ig" target="_blank" rel="noopener" href="https://instagram.com/vetri_trendy_studio"></a>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast notification -->
+<div id="toast" class="hidden fixed bottom-20 right-5 z-50 bg-[#0D0D0D] text-orange-200 border border-orange-400/40 px-5 py-3 rounded-lg shadow-2xl text-sm font-medium"></div>
+
+<!-- Floating WhatsApp button -->
+<a class="btn-pill btn-wa-pill fixed bottom-5 right-5 z-50 !py-2.5 !px-5 shadow-2xl" target="_blank" rel="noopener" href="https://wa.me/918939800805" data-wa="Hello VETRI TRENDY STUDIO, I am interested in your services. Please share more details.">💬 WhatsApp</a>
+
+<script>
+const $ = s => document.querySelector(s);
+const waLink = msg => `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+
+function handleImgFallback(img, label, light = false) {
+  const box = document.createElement('div');
+  box.className = img.className + ` ${light ? 'img-fallback-light' : 'img-fallback'} flex items-center justify-center text-center p-4 text-xs uppercase tracking-widest font-semibold`;
+  box.textContent = label || img.alt || 'VETRI TRENDY STUDIO';
+  img.replaceWith(box);
+}
+
+// Logo & Home/About images
+$('#logo').src = CONFIG.logoSrc;
+[
+  ['#hero-img', CONFIG.heroImg, 'VETRI TRENDY STUDIO'],
+  ['#photo-card-img', CONFIG.photoCardImg, 'Photo Frames'],
+  ['#eseva-card-img', CONFIG.esevaCardImg, 'e-Seva'],
+  ['#about-img', CONFIG.heroImg, 'Vetri Studio Mannivakkam']
+].forEach(([sel, src, label]) => {
+  const el = $(sel);
+  if (!el) return;
+  el.onerror = () => handleImgFallback(el, label);
+  el.src = src;
+});
+
+// Contact details
+$('#addr').textContent = CONFIG.address;
+$('#foot-addr').textContent = CONFIG.address;
+$('#foot-phone').textContent = CONFIG.phoneDisplay;
+$('#sec-email').textContent = CONFIG.secondaryEmail;
+$('#email-btn').href = `mailto:${CONFIG.email}`;
+$('#email-btn').textContent = `Email: ${CONFIG.email}`;
+$('#email-text-link').href = `mailto:${CONFIG.email}`;
+$('#email-text-link').textContent = CONFIG.email;
+$('#phone-btn').href = `tel:+${CONFIG.whatsappNumber}`;
+$('#phone-btn').textContent = `Call ${CONFIG.phoneDisplay}`;
+['#ig', '#foot-ig'].forEach(s => { $(s).href = CONFIG.instagram; $(s).textContent = CONFIG.instagramHandle; });
+
+// WhatsApp buttons
+document.querySelectorAll('[data-wa]').forEach(a => a.href = waLink(a.dataset.wa));
+
+// Services with category filter (matching Figma Designs gallery)
+const serviceCats = ["All", ...new Set(CONFIG.services.map(s => s.cat))];
+let activeServiceCat = "All";
+
+function renderServices() {
+  $('#services-filters').innerHTML = serviceCats.map(c => `
+    <button type="button" data-scat="${c}" class="btn-pill ${c === activeServiceCat ? 'btn-light' : 'btn-outline-light'} !py-2 !px-4 !text-[11px]">${c}</button>`).join('');
+
+  const items = CONFIG.services.filter(s => activeServiceCat === "All" || s.cat === activeServiceCat);
+  $('#services-grid').innerHTML = items.map(s => `
+    <div class="dark-card p-6 rounded-lg flex flex-col">
+      <div class="overflow-hidden rounded mb-4 bg-neutral-900">
+        <img src="${s.img}" alt="${s.name}" class="w-full h-48 object-cover" onerror="handleImgFallback(this, '${s.name}')">
+      </div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-400">${s.cat}</p>
+      <div class="flex items-baseline justify-between gap-2 mt-1">
+        <h3 class="text-2xl font-bold text-white">${s.name}</h3>
+        <span class="font-editorial text-2xl font-bold text-orange-300">₹${s.price}</span>
+      </div>
+      <p class="text-neutral-400 text-sm mb-5 mt-2 leading-relaxed">${s.desc}</p>
+      <a class="btn-pill btn-light mt-auto justify-center !py-2.5" target="_blank" rel="noopener" href="${waLink(`Hello VETRI TRENDY STUDIO, I am interested in ${s.name} (${s.cat}, ₹${s.price}). Please share more details.`)}">Enquire on WhatsApp</a>
+    </div>`).join('');
+}
+
+$('#services-filters').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-scat]');
+  if (btn) { activeServiceCat = btn.dataset.scat; renderServices(); }
+});
+renderServices();
+
+// Pricing with category filters
+const cats = ["All", ...new Set(CONFIG.services.map(s => s.cat))];
+let activeCat = "All";
+function renderPricing() {
+  $('#pricing-filters').innerHTML = cats.map(c => `
+    <button type="button" data-cat="${c}" class="btn-pill ${c === activeCat ? 'btn-light' : 'btn-outline-light'} !py-2 !px-4 !text-[11px]">${c}</button>`).join('');
+  const groups = [...new Set(CONFIG.services.map(s => s.cat))].filter(c => activeCat === "All" || c === activeCat);
+  $('#pricing-tables').innerHTML = groups.map(g => `
+    <div class="dark-card p-7 rounded-lg">
+      <h3 class="text-2xl font-bold mb-4 text-white">${g}</h3>
+      <table class="w-full text-sm">
+        ${CONFIG.services.filter(s => s.cat === g).map(s => `
+          <tr class="border-b last:border-0 border-white/10">
+            <td class="py-3.5 text-neutral-200">${s.name}</td>
+            <td class="py-3.5 font-bold text-right text-orange-300">₹${s.price}</td>
+            <td class="py-3.5 text-right"><a class="underline underline-offset-4 text-xs uppercase tracking-wider text-orange-300 hover:text-orange-200" target="_blank" rel="noopener" href="${waLink(`Hello, I want to book ${s.name} (${g}, ₹${s.price}).`)}">Book</a></td>
+          </tr>`).join('')}
+      </table>
+    </div>`).join('');
+}
+$('#pricing-filters').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-cat]');
+  if (btn) { activeCat = btn.dataset.cat; renderPricing(); }
+});
+renderPricing();
+
+// Toast helper
+let toastTimer = null;
+function showToast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+}
+
+const hasBackend = location.protocol.startsWith('http');
+
+function renderReviewCards(list) {
+  $('#reviews-grid').innerHTML = list.map(t => {
+    const stars = '★'.repeat(Number(t.rating || 5)) + '☆'.repeat(5 - Number(t.rating || 5));
+    return `
+      <div class="light-card p-8 rounded-lg flex flex-col justify-between">
+        <div>
+          <p class="text-[#EA580C] text-sm tracking-widest mb-3">${stars}</p>
+          <p class="text-neutral-700 mb-6 leading-relaxed text-sm md:text-base">"${t.text}"</p>
+        </div>
+        <div>
+          <p class="font-editorial text-xl font-bold text-neutral-950">— ${t.name}</p>
+          ${t.service ? `<p class="text-[11px] uppercase tracking-wider text-neutral-500 mt-0.5">${t.service}</p>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function loadReviews() {
+  if (hasBackend) {
+    try {
+      const res = await fetch('/api/reviews');
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.reviews) && data.reviews.length) {
+          renderReviewCards(data.reviews);
+          return;
+        }
+      }
+    } catch {}
+  }
+  let stored = [];
+  try { stored = JSON.parse(localStorage.getItem('vetri_reviews') || '[]'); } catch {}
+  renderReviewCards([...CONFIG.testimonials.map(t => ({ ...t, rating: 5 })), ...stored]);
+}
+loadReviews();
+
+$('#review-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target;
+  const d = Object.fromEntries(new FormData(form).entries());
+  const payload = { name: d.name.trim(), rating: Number(d.rating || 5), service: d.service, text: d.text.trim() };
+  if (hasBackend) {
+    try {
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        form.reset();
+        await loadReviews();
+        showToast('Review saved to database!');
+        return;
+      }
+    } catch {}
+  }
+  try {
+    const stored = JSON.parse(localStorage.getItem('vetri_reviews') || '[]');
+    stored.push(payload);
+    localStorage.setItem('vetri_reviews', JSON.stringify(stored));
+  } catch {}
+  form.reset();
+  loadReviews();
+  showToast('Thank you! Your review has been added.');
+});
+
+async function sendEnquiry(e, formId, subject, mode = 'email') {
+  if (e) e.preventDefault();
+  const form = document.getElementById(formId);
+  const d = Object.fromEntries(new FormData(form).entries());
+  if (hasBackend && mode === 'email') {
+    try {
+      const res = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...d, source: subject })
+      });
+      if (res.ok) {
+        const out = await res.json();
+        form.reset();
+        showToast(out.email_sent ? 'Enquiry saved & emailed!' : 'Enquiry saved to database!');
+        return;
+      }
+    } catch {}
+  }
+  const lines = Object.entries(d).filter(([,v]) => v).map(([k,v]) => `${k}: ${v}`).join('\n');
+  const body = `${subject}\n\n${lines}`;
+  if (mode === 'wa') {
+    window.open(waLink(body), '_blank', 'noopener');
+    showToast('Opening WhatsApp with your enquiry...');
+  } else {
+    window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject + ' - VETRI TRENDY STUDIO')}&body=${encodeURIComponent(body)}`;
+    showToast('Opening your email app with the enquiry...');
+  }
+}
+
+$('#consult-form').addEventListener('submit', e => sendEnquiry(e, 'consult-form', 'Consultation request'));
+$('#consult-wa-btn').addEventListener('click', () => sendEnquiry(null, 'consult-form', 'Consultation request', 'wa'));
+$('#contact-form').addEventListener('submit', e => sendEnquiry(e, 'contact-form', 'Enquiry'));
+$('#contact-wa-btn').addEventListener('click', () => sendEnquiry(null, 'contact-form', 'Enquiry', 'wa'));
+
+$('#menu-toggle').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.toggle('hidden');
+});
+
+// Router
+function route() {
+  const page = location.hash.slice(1) || 'home';
+  document.querySelectorAll('[data-page]').forEach(s => s.classList.toggle('hidden', s.dataset.page !== page));
+  document.querySelectorAll('.nav-link').forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${page}`));
+  document.getElementById('mobile-menu').classList.add('hidden');
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
